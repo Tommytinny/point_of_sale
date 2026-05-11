@@ -24,7 +24,48 @@ export DATABASE_URL="postgresql://user:password@localhost/pos_db"
 
 3. Run the server:
 ```bash
-uvicorn app.main:app --reload
+uv app.main:app --reload
+```
+
+## Alembic Setup
+
+1. Install Alembic if it is not already in `requirements.txt`:
+```bash
+pip install alembic
+```
+
+2. Initialize Alembic in the backend folder:
+```bash
+cd backend
+alembic init alembic
+```
+
+3. Configure `alembic.ini`:
+- Set `sqlalchemy.url` to your `DATABASE_URL`
+- Make sure Alembic can import your SQLAlchemy `Base` metadata from the app
+
+4. Update `alembic/env.py` to use your project models and metadata, for example:
+```python
+from logging.config import fileConfig
+from sqlalchemy import engine_from_config
+from sqlalchemy import pool
+from alembic import context
+
+from app.database import Base, engine
+from app import models
+
+config = context.config
+fileConfig(config.config_file_name)
+
+target_metadata = Base.metadata
+
+# other Alembic setup follows...
+```
+
+5. Create and apply migrations:
+```bash
+alembic revision --autogenerate -m "initial schema"
+alembic upgrade head
 ```
 
 ## API Endpoints

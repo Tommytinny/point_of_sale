@@ -1,0 +1,52 @@
+{
+  "name": "pointsuite",
+  "version": "1.0.0",
+  "description": "",
+  "license": "MIT",
+  "author": "",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently \"cd frontend && npm run dev\" \"wait-on http://localhost:5173 && electron . --ozone-platform=x11\"",
+    "build": "cd frontend && npm run build",
+    "start": "npm run build && electron . --ozone-platform=x11",
+    "dist": "npm run build && npx electron-builder",
+    "dist:win": "npm run build && npx electron-builder --win",
+    "dist:linux": "npm run build && npx electron-builder --linux"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "electron": "^41.3.0",
+    "electron-builder": "^26.8.1",
+    "wait-on": "^9.0.5"
+  },
+  "dependencies": {
+    "axios": "^1.16.0",
+    "better-sqlite3": "^12.9.0",
+    "escpos": "^3.0.0-alpha.6",
+    "escpos-usb": "^3.0.0-alpha.4",
+    "jsbarcode": "^3.12.3",
+    "react-barcode": "^1.6.1",
+    "uuid": "^14.0.0"
+  },
+  "build": {
+    "appId": "com.pointofsale.app",
+    "productName": "PointSuite POS",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "electron/**/*",
+      "frontend/dist/**/*",
+      "node_modules/**/*"
+    ],
+    "mac": {
+      "target": "dmg"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
